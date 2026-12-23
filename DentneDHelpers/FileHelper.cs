@@ -13,9 +13,9 @@ namespace DG.DentneD.Helpers
     public class FileHelper
     {
         /// <summary>
-        /// Secure delete filename
+        /// Path to the secure-delete executable bundled with the application.
         /// </summary>
-        private const string SRMFileName = "srm.exe";
+        private static readonly string SRMFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "srm.exe");
 
         /// <summary>
         /// Find a random filename that does not exists on a folder

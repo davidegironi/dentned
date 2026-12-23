@@ -6,7 +6,6 @@
 
 using DG.DentneD.Model;
 using NUnit.Framework;
-using System.Configuration;
 using System.IO;
 
 namespace DG.DentneD.Helpers.Test
@@ -15,14 +14,12 @@ namespace DG.DentneD.Helpers.Test
     public partial class DentneDHelpersTest
     {
         private DentneDModel _dentnedModel = null;
-        private readonly string tmpdir = "";
 
         public DentneDHelpersTest()
         {
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
 
             _dentnedModel = new DentneDModel();
-            tmpdir = ConfigurationManager.AppSettings["tmpdir"];
         }
     }
 }

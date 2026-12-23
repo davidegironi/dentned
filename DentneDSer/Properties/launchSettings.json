@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DentneDSer": {
+      "commandName": "Project",
+      "commandLineArgs": "-r"
+    }
+  }
+}

@@ -69,23 +69,18 @@ namespace DG.DentneD.Service
 
             //load main configuration file
             ExeConfigurationFileMap configMap = new ExeConfigurationFileMap();
+            string serviceDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string appConfigFilename = Path.Combine(serviceDirectory, "DentneD.exe.config");
 #if DEBUG
-            if (File.Exists("DentneD.exe.config"))
-                configMap.ExeConfigFilename = "DentneD.exe.config";
-            else
-            {
-                if (File.Exists("..\\..\\..\\DentneD\\bin\\Debug\\DentneD.exe.config"))
-                    configMap.ExeConfigFilename = "..\\..\\..\\DentneD\\bin\\Debug\\DentneD.exe.config";
-                else
-                    throw new Exception("Can not load configuration file.");
-            }
-#else
-            if (File.Exists("DentneD.exe.config"))
-                configMap.ExeConfigFilename = "DentneD.exe.config";
-            else
-                throw new Exception("Can not load configuration file.");
+            if (!File.Exists(appConfigFilename))
+                appConfigFilename = Path.GetFullPath(Path.Combine(serviceDirectory,
+                    @"..\..\..\..\DentneD\bin\Debug", new DirectoryInfo(serviceDirectory).Name, "DentneD.exe.config"));
 #endif
+            if (!File.Exists(appConfigFilename))
+                throw new FileNotFoundException("Build DentneD or place its configuration file alongside the service.", appConfigFilename);
+            configMap.ExeConfigFilename = appConfigFilename;
             Configuration config = ConfigurationManager.OpenMappedExeConfiguration(configMap, ConfigurationUserLevel.None);
+            string configDirectory = Path.GetDirectoryName(config.FilePath);
 
             //set if run at startup enabled
 #if DEBUG
@@ -93,9 +88,9 @@ namespace DG.DentneD.Service
 #endif
 
             //load folder preferences
-            tmpdir = config.AppSettings.Settings["tmpdir"].Value;
-            patientsDatadir = config.AppSettings.Settings["patientsDatadir"].Value;
-            patientsAttachmentsdir = config.AppSettings.Settings["patientsAttachmentsdir"].Value;
+            tmpdir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["tmpdir"].Value));
+            patientsDatadir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["patientsDatadir"].Value));
+            patientsAttachmentsdir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["patientsAttachmentsdir"].Value));
             doSecureDelete = Convert.ToBoolean(config.AppSettings.Settings["doSecureDelete"].Value);
 
             //load mailer preferences
@@ -115,18 +110,10 @@ namespace DG.DentneD.Service
                 try
                 {
                     string jsontext = null;
-#if DEBUG
-                    if (File.Exists(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json"))
-                        jsontext = File.ReadAllText(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
-                    else
-                    {
-                        if (File.Exists("..\\..\\..\\DentneD\\bin\\Debug\\" + languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json"))
-                            jsontext = File.ReadAllText("..\\..\\..\\DentneD\\bin\\Debug\\" + languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
-                    }
-#else
-                    if (File.Exists(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json"))
-                        jsontext = File.ReadAllText(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
-#endif
+                    string languageFilename = Path.Combine(configDirectory, languageFolder,
+                        LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
+                    if (File.Exists(languageFilename))
+                        jsontext = File.ReadAllText(languageFilename);
                     language = new JavaScriptSerializer().Deserialize<DentneDSerLanguage>(jsontext);
                 }
                 catch { }

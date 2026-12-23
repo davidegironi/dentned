@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b52a02adf412410bb5e558c755d74a7a" Name="Diagram1">
+        <EntityTypeShape EntityType="dentnedModel.addressestypes" Width="1.5" PointX="3" PointY="35.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.appointments" Width="1.5" PointX="5.25" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.computedlines" Width="1.5" PointX="3.75" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.contactstypes" Width="1.5" PointX="9" PointY="35.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.doctors" Width="1.5" PointX="3" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.estimates" Width="1.5" PointX="8.25" PointY="26.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.estimatesfooters" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.estimateslines" Width="1.5" PointX="13.5" PointY="34.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.invoices" Width="1.5" PointX="5.25" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.invoicesfooters" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.invoiceslines" Width="1.5" PointX="13.5" PointY="29.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.medicalrecordstypes" Width="1.5" PointX="9" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patients" Width="1.5" PointX="3" PointY="25.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsaddresses" Width="1.5" PointX="5.25" PointY="31" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsattachments" Width="1.5" PointX="8.25" PointY="22" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsattachmentstypes" Width="1.5" PointX="6" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsattributes" Width="1.5" PointX="8.25" PointY="32.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsattributestypes" Width="1.5" PointX="6" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientscontacts" Width="1.5" PointX="11.25" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsmedicalrecords" Width="1.5" PointX="11.25" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientsnotes" Width="1.5" PointX="5.25" PointY="56.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.patientstreatments" Width="1.5" PointX="11.25" PointY="31" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.payments" Width="1.5" PointX="5.25" PointY="59.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.paymentstypes" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.reports" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.rooms" Width="1.5" PointX="3" PointY="32.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.sysdiagrams" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.taxes" Width="1.5" PointX="1.5" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.taxesdeductions" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.treatments" Width="1.5" PointX="0.75" PointY="21.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.treatmentsprices" Width="1.5" PointX="3" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.treatmentspriceslists" Width="1.5" PointX="0.75" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dentnedModel.treatmentstypes" Width="1.5" PointX="1.5" PointY="15" IsExpanded="true" />
+        <AssociationConnector Association="dentnedModel.FK_patientsaddresses_addressestypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_appointments_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_appointments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_appointments_rooms" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_computedlines_taxes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientscontacts_contactstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_estimates_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_invoices_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientstreatments_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_estimates_invoices" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_estimates_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_estimateslines_estimates" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_estimateslines_patientstreatments" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_invoices_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_invoiceslines_invoices" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_invoiceslines_patientstreatments" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsmedicalrecords_medicalrecordstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patients_treatmentspriceslists" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsaddresses_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsattachments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsattributes_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientscontacts_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsmedicalrecords_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsnotes_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientstreatments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_payments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsattachments_patientsattachmentstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientsattributes_patientsattributestypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_patientstreatments_treatments" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_treatments_taxes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_treatments_treatmentstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_treatmentsprices_treatments" ManuallyRouted="false" />
+        <AssociationConnector Association="dentnedModel.FK_treatmentsprices_treatmentspriceslists" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
